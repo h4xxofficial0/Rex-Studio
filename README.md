@@ -1,29 +1,16 @@
 <p align="center">
-  <img src="assets/icons/rustudio-256.png" width="128" alt="rustudio icon">
+  <img src="assets/icons/rustudio-256.png" width="128" alt="RexStudio icon">
 </p>
 
-<h1 align="center">rustudio</h1>
-
-<p align="center">
-  <a href="https://web.rustudio.org"><img src="https://img.shields.io/badge/Web-web.rustudio.org-26bdfd?logo=webassembly&logoColor=white" alt="Open Rustudio Web"></a>
-  <a href="https://web.rustudio.org/mobile"><img src="https://img.shields.io/badge/Mobile-Android%20%26%20iOS-3DDC84?logo=android&logoColor=white" alt="Download Rustudio for Android and iOS"></a>
-  <a href="https://discord.gg/pdVZpADpWr"><img src="https://img.shields.io/badge/Discord-join%20the%20server-5865F2?logo=discord&logoColor=white" alt="Join the rustudio Discord"></a>
-  <a href="https://ko-fi.com/beebit"><img src="https://img.shields.io/badge/Ko--fi-support%20rustudio-FF5E5B?logo=ko-fi&logoColor=white" alt="Support rustudio on Ko-fi"></a>
-</p>
+<h1 align="center">RexStudio</h1>
 
 **A native Linux, Windows, macOS, Android, iOS & Web Roblox Studio, written in Rust.** Open, edit and save
 Roblox places, press Play and run them with real Luau, physics, characters
 and GUIs, without Wine.
 
-> **Official repository:** [github.com/rustudio-org/rustudio](https://github.com/rustudio-org/rustudio) is the only official source and release page for rustudio. Official mobile builds (Android & iOS) are also linked from [web.rustudio.org/mobile](https://web.rustudio.org/mobile), and the browser build runs at [web.rustudio.org](https://web.rustudio.org). Forks and redistributed builds must comply with the [GPL-3.0 license](LICENSE), preserve copyright attribution, and state any modifications.
-
-![Editing a place in rustudio](docs/images/editor.png)
-
-![Playing a test place in rustudio](docs/images/play-mode.png)
-
-![The rustudio home screen](docs/images/home.png)
-
-> This project is still early, so please please help!! Contributions are super welcome. Come hang out, ask for help or report bugs on the [Discord](https://discord.gg/pdVZpADpWr), or support development on [Ko-fi](https://ko-fi.com/beebit).
+> **RexStudio is an unofficial fork of [rustudio](https://github.com/rustudio-org/rustudio)**, licensed under GPL-3.0. It is not supported by the rustudio developers.
+>
+> Changes from upstream (December 2026): app name, Android application ID (`com.rexstudio.app`), documents provider authority, and launcher icon.
 
 ## Features
 
@@ -81,37 +68,9 @@ and GUIs, without Wine.
   passes, 3D ray stack, and 2D GUI inspection), and command-line captures
   ([docs/PROFILING.md](docs/PROFILING.md)).
 
-## Install
+## Install (Android)
 
-Download the latest build from the
-[releases page](https://github.com/rustudio-org/rustudio/releases) (or
-[web.rustudio.org/mobile](https://web.rustudio.org/mobile) for Android & iOS):
-
-- **Linux (x86_64 & ARM64):** extract the archive for your architecture and run `./install.sh`. It installs
-  into `~/.local` and adds rustudio to your app launcher. Run it again from a
-  newer archive to upgrade; `./install.sh --uninstall` removes it.
-- **Windows (x64):** extract the ZIP and double-click `install.cmd` (no admin
-  rights needed), or run `rustudio.exe` directly as a portable copy.
-  `uninstall.cmd` in the install folder removes it.
-- **macOS 11+ (Apple Silicon and Intel):** unzip, move `rustudio.app` to
-  Applications, and the first time right-click it > **Open** (ad-hoc signed,
-  not notarized).
-- **Android (9+):** download the APK from
-  [web.rustudio.org/mobile](https://web.rustudio.org/mobile) or GitHub Releases
-  — `rustudio-*-arm64-v8a.apk` for most 64-bit phones and tablets
-  (`armeabi-v7a` for 32-bit ARM devices, `x86_64` for emulators/Chromebooks).
-  Future updates install in-app.
-- **iOS / iPadOS (16+):** download `rustudio-*-ios.ipa` (ad-hoc signed, no JIT
-  required) from [web.rustudio.org/mobile](https://web.rustudio.org/mobile) or
-  GitHub Releases and sideload it with SideStore, AltStore, Sideloadly, KSign,
-  or Feather.
-- **Web (desktop & mobile browsers):** try it at
-  [web.rustudio.org](https://web.rustudio.org), or download `rustudio-web.tar.gz`
-  and run `./start.sh` to self-host ([docs/WEB.md](docs/WEB.md)).
-
-Uninstalling keeps your projects, settings, sign-in and downloaded content.
-Downloaded desktop and Android builds check for updates on start (verified
-against SHA-256 checksums); set `RUSTUDIO_NO_UPDATE_CHECK=1` to turn that off.
+Open **Actions > Android APK > Run workflow**, pick an ABI (`arm64-v8a` for most phones, `armeabi-v7a` for 32-bit ARM), then download the APK from the finished run's artifacts.
 
 ### Build from source
 
@@ -119,8 +78,8 @@ You need Rust 1.95 or newer and a GPU with Vulkan or OpenGL (Metal on macOS).
 On Debian/Ubuntu, install `pkg-config`, `libasound2-dev`, and `libudev-dev`.
 
 ```sh
-git clone https://github.com/rustudio-org/rustudio
-cd rustudio
+git clone https://github.com/h4xxofficial0/Rex-Studio
+cd Rex-Studio
 cargo build --release
 ./target/release/rustudio --demo # sample scene
 ./target/release/rustudio my_place.rbxl # open a place
@@ -154,28 +113,7 @@ export RUSTUDIO_STUDIO_DIR=~/.var/app/org.vinegarhq.Vinegar/data/vinegar/version
 
 ## Platforms
 
-| Platform | Status |
-|---|---|
-| Linux x86_64 (Wayland or X11) | Supported |
-| Linux ARM64 (Wayland or X11) | Supported (CI-built & packaged) |
-| Windows x86_64 (MSVC) | Supported (tested on Windows 11) |
-| macOS 11+ (Apple Silicon and Intel) | Supported (universal `.app`, tested on Apple Silicon) |
-| Android 9+ (ARM64, ARM32, x86_64) | Supported (native APK via [Releases](https://github.com/rustudio-org/rustudio/releases) & [web.rustudio.org/mobile](https://web.rustudio.org/mobile), in-app updates) |
-| iOS / iPadOS 16+ | Supported (sideloadable `.ipa`, CI-built, no JIT required) |
-| Web (WASM — WebGPU / WebGL2) | Supported ([web.rustudio.org](https://web.rustudio.org) & self-hosted; desktop + mobile browsers) |
-
-CI builds and tests on Linux (x86_64 and ARM64), Windows, macOS (Apple Silicon and Intel), iOS, Android, and Web (`wasm32`).
-
-- **Windows:** data and caches live in `%LOCALAPPDATA%\rustudio`, settings
-  in `%APPDATA%\rustudio`. Video playback is off. Requires the Microsoft
-  Visual C++ 2015–2022 Redistributable (x64) if not already installed.
-- **macOS:** data and settings live in `~/Library/Application Support/rustudio`,
-  caches in `~/Library/Caches/rustudio`. Shortcuts follow Studio for Mac.
-  Video playback needs `brew install libvpx opus`.
-- **Android:** supports Vulkan and OpenGL ES 3, in-app APK updates, SAF file
-  saving, and hardware USB/Bluetooth keyboards and mice.
-- **iOS / iPadOS:** sideloadable universal `.ipa` with Files/Share Sheet
-  import, hardware keyboard support, and background Team Create keepalive.
+The code base targets Linux, Windows, macOS, Android, iOS and Web, as upstream does. The changes listed above are for the Android build.
 
 ## Signing in
 
@@ -201,7 +139,7 @@ keeps the session in your system keyring (the Keychain on macOS); on hosted
 
 ## Not affiliated with Roblox
 
-rustudio is an independent project. It is not made, endorsed or supported
+RexStudio is an independent project. It is not made, endorsed or supported
 by Roblox Corporation. "Roblox" and "Roblox Studio" are trademarks of Roblox
 Corporation.
 
