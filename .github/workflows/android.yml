@@ -49,6 +49,10 @@ jobs:
             "build-tools;35.0.0" \
             "ndk;27.2.12479018"
 
+      - name: Rename ke RexStudio
+        run: |
+          grep -rlw "Rustudio" --include="*.java" --include="*.rs" --include="AndroidManifest.xml" . | xargs sed -i 's/\bRustudio\b/RexStudio/g'
+
       - name: Build Android APK
         env:
           ANDROID_KEYSTORE_B64: ${{ secrets.ANDROID_KEYSTORE_B64 }}
