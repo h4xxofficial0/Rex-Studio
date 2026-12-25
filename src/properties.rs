@@ -162,11 +162,7 @@ fn box_off() -> Color32 {
 
 #[inline]
 fn row_sel() -> Color32 {
-    if is_dark_theme() && rustudio_engine::theme::select_bg() == rustudio_engine::theme::defaults::SELECT_BG {
-        Color32::from_rgb(19, 35, 93)
-    } else {
-        rustudio_engine::theme::select_bg()
-    }
+    rustudio_engine::theme::select_bg()
 }
 
 #[inline]
@@ -7353,7 +7349,7 @@ mod tests {
 
     #[test]
     fn theme_color_helpers_return_finite_colors_without_recursing() {
-        assert_eq!(super::row_sel(), egui::Color32::from_rgb(19, 35, 93));
+        assert_eq!(super::row_sel(), rustudio_engine::theme::defaults::SELECT_BG);
         assert_eq!(super::text(), egui::Color32::from_rgb(188, 190, 200));
         assert_eq!(super::read_only(), egui::Color32::from_rgb(73, 77, 90));
         assert_eq!(super::band(), rustudio_engine::theme::defaults::PANEL_DARK);
@@ -7577,7 +7573,7 @@ mod tests {
         assert_eq!(fg_light, light_text);
         assert!(super::contrast_ratio(fg_light, light_sel) >= 7.0);
 
-        let dark_sel = egui::Color32::from_rgb(19, 35, 93);
+        let dark_sel = rustudio_engine::theme::defaults::SELECT_BG;
         let dark_ro = egui::Color32::from_rgb(73, 77, 90);
         let fg_dark_ro = super::contrast_fg_on(dark_sel, dark_ro, egui::Color32::from_rgb(188, 190, 200), egui::Color32::WHITE);
         assert!(super::contrast_ratio(fg_dark_ro, dark_sel) >= 7.0);

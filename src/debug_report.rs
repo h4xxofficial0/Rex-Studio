@@ -581,9 +581,9 @@ impl DebugReportDialog {
         }
         let count = self.unseen_crashes.len();
         let label = if count == 1 {
-            "Rustudio crashed in the previous session."
+            "RexStudio crashed in the previous session."
         } else {
-            "Rustudio crashed in a previous session."
+            "RexStudio crashed in a previous session."
         };
         egui::Area::new(egui::Id::new("rustudio_crash_notice"))
             .anchor(Align2::RIGHT_TOP, Vec2::new(-12.0, 56.0))
@@ -927,7 +927,7 @@ impl DebugReportDialog {
                         core_log::generate_report_id(&self.tag)
                     };
                     let payload = build_desktop_report(&sid, &self.note, output, crash_opt);
-                    crate::android_bridge::share_text(&format!("Rustudio Debug Report ({sid})"), &payload);
+                    crate::android_bridge::share_text(&format!("RexStudio Debug Report ({sid})"), &payload);
                     copied_feedback = Some(format!("Opened share sheet ({} bytes)", payload.len()));
                 }
 

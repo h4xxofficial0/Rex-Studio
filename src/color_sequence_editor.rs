@@ -41,7 +41,6 @@ const UI_FONT: f32 = 12.0;
 const PANEL_BG: Color32 = Color32::from_rgb(28, 30, 36);
 const BORDER_COLOR: Color32 = Color32::from_rgb(56, 59, 70);
 const DIM_TEXT: Color32 = Color32::from_rgb(138, 142, 154);
-const SELECTED_ACCENT: Color32 = Color32::from_rgb(25, 153, 255);
 const PIN_BORDER: Color32 = Color32::from_rgb(190, 194, 206);
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -860,7 +859,7 @@ impl ColorSequenceEditor {
                 let tip_y = bar_rect.max.y + 1.0;
                 let fill = color3_to_c32(kp.color);
                 let outline = if is_sel {
-                    SELECTED_ACCENT
+                    rustudio_engine::theme::select()
                 } else if hovered_pin == Some(i) {
                     Color32::WHITE
                 } else {

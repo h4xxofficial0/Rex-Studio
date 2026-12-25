@@ -2386,7 +2386,7 @@ mod tests {
         let light_caret = selection_dim_fg_for(light_sel_bg, Color32::WHITE, light_text, light_dim);
         assert!(contrast_ratio(light_caret, light_sel_bg) >= 4.0);
 
-        // Studio Dark: dark blue selection fill keeps white selection_text.
+        // Studio Dark: dark green selection fill keeps white selection_text.
         let dark_sel_bg = theme::defaults::SELECT_BG;
         let dark_fg = contrast_fg_pair(dark_sel_bg, Color32::WHITE, theme::defaults::TEXT);
         assert_eq!(dark_fg, Color32::WHITE);

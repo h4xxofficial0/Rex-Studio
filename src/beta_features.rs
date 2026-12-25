@@ -359,7 +359,7 @@ impl Dialog {
             )
             .on_hover_text(message);
         } else if restart {
-            label(ui, notice, "Restart Rustudio to apply these changes.");
+            label(ui, notice, "Restart RexStudio to apply these changes.");
         }
         let mut button = |x, title, fill, color| {
             let rect = Rect::from_min_size(pos2(x, bottom), vec2(98., 30.));

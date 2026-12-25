@@ -4,17 +4,15 @@
 //!
 //! Default palette (`defaults::*`): Roblox Studio's dark theme, sampled from a
 //! Studio Baseplate screenshot (Vinegar) — panel #191a1f, headers #202227, menu
-//! bar #121215, fields #2c2d33, active tab #33343a, dividers #353741, accent
-//! #335fff (the Play button) — and Studio's "Select Color" (0.1, 0.6, 1) /
-//! "Hover Over Color" (0.7, 0.9, 1) settings. rustudio's name and icons stay
-//! its own.
+//! bar #121215, fields #2c2d33, active tab #33343a, and dividers #353741.
+//! Green accent and selection tokens are RexStudio branding estimates; the
+//! viewport hover outline follows Studio's "Hover Over Color" setting.
 
 use std::sync::atomic::{AtomicU32, AtomicU64, AtomicU8, Ordering};
 
 use egui::{Color32, CornerRadius, Stroke};
 
-/// Original compile-time Studio Dark default tokens (used for initial atomic
-/// values, tests and fallbacks).
+/// Compile-time dark theme tokens (used for initial atomic values, tests and fallbacks).
 pub mod defaults {
     use egui::Color32;
 
@@ -29,9 +27,9 @@ pub mod defaults {
     pub const DIVIDER: Color32 = Color32::from_rgb(53, 55, 65);
     pub const TEXT: Color32 = Color32::from_rgb(247, 247, 248);
     pub const TEXT_DIM: Color32 = Color32::from_rgb(165, 167, 174);
-    pub const ACCENT: Color32 = Color32::from_rgb(51, 95, 255);
-    pub const SELECT: Color32 = Color32::from_rgb(25, 153, 255);
-    pub const SELECT_BG: Color32 = Color32::from_rgb(38, 62, 120);
+    pub const ACCENT: Color32 = Color32::from_rgb(31, 122, 70);
+    pub const SELECT: Color32 = Color32::from_rgb(34, 139, 78);
+    pub const SELECT_BG: Color32 = Color32::from_rgb(25, 77, 48);
     pub const HOVER_BG: Color32 = Color32::from_rgb(44, 45, 51);
     /// 3D hover outline (Studio's "Hover Over Color").
     pub const HOVER_3D: Color32 = Color32::from_rgb(179, 230, 255);
@@ -125,7 +123,7 @@ pub struct UiThemePalette {
 }
 
 impl UiThemePalette {
-    /// Exact default Studio Dark palette.
+    /// Studio Dark surfaces with RexStudio's green accent palette.
     pub const fn studio_dark() -> Self {
         Self {
             appearance: Appearance::Dark,

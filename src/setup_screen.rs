@@ -710,7 +710,7 @@ impl Editor {
             ui.vertical_centered(|ui| {
                 ui.add_space(2.0);
                 ui.label(
-                    RichText::new("Quick 6-digit code in your browser — no password typed in Rustudio.")
+                    RichText::new("Quick 6-digit code in your browser — no password typed in RexStudio.")
                         .size(11.5)
                         .color(theme::text_dim()),
                 );
