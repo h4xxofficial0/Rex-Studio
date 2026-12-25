@@ -786,11 +786,7 @@ mod c {
     #[inline] pub fn bg() -> Color32 { theme::panel() }
     #[inline] pub fn list() -> Color32 { theme::menu_bar() }
     #[inline] pub fn list_sel() -> Color32 {
-        if theme::is_dark() && theme::panel() == theme::defaults::PANEL {
-            Color32::from_rgb(19, 35, 93)
-        } else {
-            theme::select_bg()
-        }
+        theme::select_bg()
     }
     #[inline] pub fn list_hover() -> Color32 { theme::hover_bg() }
     #[inline] pub fn search() -> Color32 { theme::panel_alt() }

@@ -153,7 +153,8 @@ pub struct UiTheme {
 }
 
 impl UiTheme {
-    /// Exact default Studio Dark palette used as fallback for dark themes.
+    /// Studio Dark surfaces with RexStudio's green accents, used as the
+    /// fallback for dark themes.
     pub fn base_dark() -> Self {
         Self {
             id: "rustudio.studio-dark".into(),
@@ -168,9 +169,9 @@ impl UiTheme {
             divider: Rgba::rgb(53, 55, 65),
             text: Rgba::rgb(247, 247, 248),
             text_dim: Rgba::rgb(165, 167, 174),
-            accent: Rgba::rgb(51, 95, 255),
-            select: Rgba::rgb(25, 153, 255),
-            select_bg: Rgba::rgb(38, 62, 120),
+            accent: Rgba::rgb(31, 122, 70),
+            select: Rgba::rgb(34, 139, 78),
+            select_bg: Rgba::rgb(25, 77, 48),
             hover_bg: Rgba::rgb(44, 45, 51),
             hover_3d: Rgba::rgb(179, 230, 255),
             faint_bg: Rgba::rgb(30, 31, 37),
@@ -190,7 +191,7 @@ impl UiTheme {
             device_chip_bg: Rgba::rgb(44, 46, 52),
             toast_bg: Rgba::rgb(25, 26, 31),
             toast_text: Rgba::rgb(247, 247, 248),
-            toast_action: Rgba::rgb(25, 153, 255),
+            toast_action: Rgba::rgb(34, 139, 78),
             toast_border: Rgba::rgb(53, 55, 65),
             corner_radius_window: 3,
             corner_radius_widget: 2,

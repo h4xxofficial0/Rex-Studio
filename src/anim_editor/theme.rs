@@ -168,7 +168,7 @@ impl AceTheme {
     pub fn dark() -> Self {
         use rustudio_engine::theme as ui;
 
-        let accent = ui::select(); // Studio Select blue (25, 153, 255)
+        let accent = ui::select(); // Active theme selection color.
         let border = ui::divider(); // #353741
         let dimmed = ui::text_dim(); // #7d7f84
         let main_text = ui::text(); // #dedfe2
@@ -193,7 +193,7 @@ impl AceTheme {
             track_shaded_bg: ui::faint_bg(), // matches egui faint_bg_color (30, 31, 37)
             track_title_bg: ui::panel_dark(),                 // #202227 (32, 34, 39)
             track_primary_bg: ui::bg(),
-            track_selected_bg: ui::select_bg(),               // (38, 62, 120)
+            track_selected_bg: ui::select_bg(),
             track_text: main_text,
             track_selected_text: ui::selection_text(),
 
