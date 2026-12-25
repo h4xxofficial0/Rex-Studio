@@ -3119,7 +3119,7 @@ private final class RustudioIosBridge: NSObject {
     ) {
         let alert = UIAlertController(
             title: title,
-            message: "Save to On My iPhone/iPad > Rustudio, or choose any folder in the Files app.",
+            message: "Save to On My iPhone/iPad > RexStudio, or choose any folder in the Files app.",
             preferredStyle: .alert
         )
         alert.addTextField { tf in
@@ -3160,7 +3160,7 @@ private final class RustudioIosBridge: NSObject {
             completion(stagedPath)
         })
 
-        alert.addAction(UIAlertAction(title: "Save to Rustudio Folder", style: .default) { [weak alert] _ in
+        alert.addAction(UIAlertAction(title: "Save to RexStudio Folder", style: .default) { [weak alert] _ in
             let raw = alert?.textFields?.first?.text?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
             let safeName = (raw.isEmpty ? defaultName : raw).replacingOccurrences(of: "/", with: "_")
             guard let docs = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask).first else {
@@ -3534,7 +3534,7 @@ public func rustudio_ios_alert(
     _ title: UnsafePointer<CChar>?,
     _ body: UnsafePointer<CChar>?
 ) {
-    let t = title.map { String(cString: $0) } ?? "Rustudio"
+    let t = title.map { String(cString: $0) } ?? "RexStudio"
     let b = body.map { String(cString: $0) } ?? ""
     RustudioIosBridge.shared.presentAlert(title: t, body: b)
 }

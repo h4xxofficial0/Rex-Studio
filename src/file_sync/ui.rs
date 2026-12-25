@@ -2682,7 +2682,7 @@ impl Editor {
             toggle_setting(
                 ui,
                 "Open in External Editor",
-                "Open synced scripts in your OS default editor instead of Rustudio",
+                "Open synced scripts in your OS default editor instead of RexStudio",
                 &mut s.open_in_editor,
             );
         });

@@ -1400,7 +1400,7 @@ fn edit_finishes(ui: &mut egui::Ui, theme: &mut UiTheme) -> bool {
         if crate::editor_chrome::system_caption_available() {
             changed |= ui.checkbox(&mut chrome.native_frame, "Use system title bar").changed();
         } else {
-            ui.weak("Hyprland uses Rustudio’s built-in title bar.");
+            ui.weak("Hyprland uses RexStudio’s built-in title bar.");
         }
     }
     changed |= ui.checkbox(&mut chrome.cover_thumbnails, "Fill template thumbnails").changed();

@@ -1885,7 +1885,7 @@ public class RustudioActivity extends NativeActivity {
             try {
                 ClipboardManager cm = (ClipboardManager) getSystemService(Context.CLIPBOARD_SERVICE);
                 if (cm != null) {
-                    cm.setPrimaryClip(ClipData.newPlainText("Rustudio", text != null ? text : ""));
+                    cm.setPrimaryClip(ClipData.newPlainText("RexStudio", text != null ? text : ""));
                 }
             } catch (Exception ignored) {
             }
@@ -1998,7 +1998,7 @@ public class RustudioActivity extends NativeActivity {
         runOnUiThread(() -> {
             try {
                 new AlertDialog.Builder(this)
-                    .setTitle(title != null ? title : "Rustudio")
+                    .setTitle(title != null ? title : "RexStudio")
                     .setMessage(body != null ? body : "")
                     .setPositiveButton("OK", null)
                     .show();
@@ -2800,7 +2800,7 @@ public class RustudioActivity extends NativeActivity {
                         return;
                     } catch (Exception second) {
                         Log.w(TAG, "ACTION_VIEW on DocumentsProvider root failed", second);
-                        result[0] = "ERR:Open the Files app and choose Rustudio to browse this folder";
+                        result[0] = "ERR:Open the Files app and choose RexStudio to browse this folder";
                     }
                 } else {
                     Intent viewFile = new Intent(Intent.ACTION_VIEW, docUri);
